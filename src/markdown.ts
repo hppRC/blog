@@ -19,6 +19,17 @@ export const tweets = defineMdastPlugin({
   },
 });
 
+/** GFM also strikes through single tildes, which breaks ranges such as 7/10~7/15. */
+export const literalTildes = defineMdastPlugin({
+  name: 'literal-tildes',
+  options: { position: true },
+  delete(node, ctx) {
+    if (ctx.source.startsWith('~~', node.position!.start.offset)) return;
+    const tilde = { type: 'text' as const, value: '~' };
+    ctx.replaceNode(node, [tilde, ...node.children, tilde]);
+  },
+});
+
 /** Paragraphs holding only images become captioned figures. */
 export const figures = defineHastPlugin({
   name: 'figures',

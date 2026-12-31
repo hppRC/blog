@@ -3,7 +3,7 @@ import { cp, glob, readFile, writeFile } from 'node:fs/promises';
 import { satteri } from '@astrojs/markdown-satteri';
 import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
-import { figures, externalLinks, tweets } from './src/markdown.ts';
+import { externalLinks, figures, literalTildes, tweets } from './src/markdown.ts';
 
 const postbuild: AstroIntegration = {
   name: 'postbuild',
@@ -34,7 +34,7 @@ export default defineConfig({
     shikiConfig: { theme: 'one-dark-pro' },
     processor: satteri({
       features: { smartPunctuation: false },
-      mdastPlugins: [tweets],
+      mdastPlugins: [tweets, literalTildes],
       hastPlugins: [figures, externalLinks],
     }),
   },

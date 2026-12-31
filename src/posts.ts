@@ -12,7 +12,7 @@ export const formatDate = (date: Date) => date.toISOString().slice(0, 10).replac
 
 export const excerpt = (post: Post) => {
   const text = post
-    .body!.replace(/```[\s\S]*?```|<[^>]+>|!\[.*?\]\(.*?\)|^#+ /gm, '')
+    .body!.replace(/```[\s\S]*?```|<blockquote[\s\S]*?<\/blockquote>|<[^>]+>|!\[.*?\]\(.*?\)|^#+ /gm, '')
     .replace(/\[(.*?)\]\(.*?\)/g, '$1')
     .replace(/[`*]/g, '')
     .replace(/\s+/g, ' ')
