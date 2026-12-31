@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import Layout from '../../components/Layout.astro';
+import Side from '../../components/Side.astro';
+import Tags from '../../components/Tags.astro';
+import { imageSizes } from '../../markdown';
+import { excerpt, formatDate, posts } from '../../posts';
+
+export const getStaticPaths = () =>
+  posts.map((post, i) => ({ params: { id: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+const { post, newer, older } = Astro.props;
+const { title, date, tags, cover } = post.data;
+const { Content, headings } = await render(post);
+---
+
+<Layout title={title} description={excerpt(post)} post={post}>
+  <div class="page post">
+    <article>
+      <h1>{title}</h1>
+      <Tags tags={tags} />
+      <time>{formatDate(date)}</time>
+      <Picture class="cover" src={cover} alt="" formats={['avif', 'webp']} width={760} sizes={imageSizes} priority />
+      <div class="body"><Content /></div>
+      <a class="source" href={`https://github.com/hppRC/blog/blob/main/contents/posts/${post.id}.md`} target="_blank" rel="noopener">
+        <Icon name="github" size={24} /> View source on GitHub
+      </a>
+      <nav class="pager">
+        {newer && <a href={`/posts/${newer.id}`}>← {newer.data.title}</a>}
+        {older && <a class="older" href={`/posts/${older.id}`}>{older.data.title} →</a>}
+      </nav>
+    </article>
+    <Side title={title} headings={headings} />
+  </div>
+</Layout>
+
+<script is:inline>
+  // Reveal a tweet over its text card once X reports that it has rendered.
+  addEventListener('message', ({ origin, source, data }) => {
+    if (origin !== 'https://platform.twitter.com' || !JSON.stringify(data).includes('twttr.private.resize')) return;
+    for (const frame of document.querySelectorAll('.tweet iframe')) if (frame.contentWindow === source) frame.parentElement.classList.add('ready');
+  });
+</script>

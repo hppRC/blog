@@ -31,7 +31,7 @@ cover: ../assets/banner.jpg
 
 シンタックスハイライトの設定も簡単で、コードブロックはこんな感じです。
 
-```tsx:title=exmaple.tsx
+```tsx
 const Test: React.FC = () => (
   <main>
     yay!

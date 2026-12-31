@@ -1,0 +1,24 @@
+---
+import Layout from '../components/Layout.astro';
+import Side from '../components/Side.astro';
+const links = {
+  Home: '/',
+  Posts: '/posts',
+  Tags: '/tags',
+  RSS: '/rss.xml',
+  'Profile page': 'https://hpprc.dev',
+  Artworks: 'https://generative-react.hpprc.com',
+  'Twitter: @hpp_ricecake': 'https://twitter.com/hpp_ricecake',
+  'GitHub: hppRC': 'https://github.com/hppRC',
+};
+---
+
+<Layout title="NotFound">
+  <div class="page">
+    <div>
+      <h1>404 NotFound</h1>
+      <ul class="links">{Object.entries(links).map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
+    </div>
+    <Side title="Posts" />
+  </div>
+</Layout>

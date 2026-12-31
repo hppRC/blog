@@ -1,0 +1,9 @@
+---
+import Layout from '../components/Layout.astro';
+import PostList from '../components/PostList.astro';
+import { posts } from '../posts';
+---
+
+<Layout title="Top">
+  <div class="page"><PostList posts={posts} /></div>
+</Layout>

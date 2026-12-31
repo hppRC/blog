@@ -1,0 +1,19 @@
+---
+import { excerpt, formatDate, type Post } from '../posts';
+import Tags from './Tags.astro';
+const { posts } = Astro.props as { posts: Post[] };
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <h2><a href={`/posts/${post.id}`}>{post.data.title}</a></h2>
+        <Tags tags={post.data.tags} />
+        <time>{formatDate(post.data.date)}</time>
+        <p>{excerpt(post)}</p>
+        <a class="more" href={`/posts/${post.id}`} aria-label={`${post.data.title}を読む`}>view more</a>
+      </li>
+    ))
+  }
+</ul>

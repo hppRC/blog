@@ -1,0 +1,77 @@
+---
+import { getImage } from 'astro:assets';
+import banner from '../../contents/assets/banner.jpg';
+import type { Post } from '../posts';
+import '../style.css';
+import Icon from './Icon.astro';
+
+const { title, description = 'Personal blog', post } = Astro.props as { title: string; description?: string; post?: Post };
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+const og = await getImage({ src: post?.data.cover ?? banner, width: 1200, format: 'jpg', layout: 'none' });
+const image = new URL(og.src, Astro.site).href;
+const author = { '@type': 'Person', name: '@hpp_ricecake', url: 'https://hpprc.dev' };
+const jsonLd = post
+  ? { '@type': 'BlogPosting', headline: title, description, image, url, datePublished: post.data.date, author }
+  : { '@type': 'WebSite', name: 'hpp blog', description, image, url, author };
+const links = [
+  ['rss', '/rss.xml', 'RSS'],
+  ['posts', '/posts', 'Posts'],
+  ['tags', '/tags', 'Tags'],
+  ['profile', 'https://hpprc.dev', 'Profile'],
+  ['github', 'https://github.com/hppRC', 'GitHub'],
+  ['twitter', 'https://twitter.com/hpp_ricecake', 'Twitter'],
+] as const;
+const speculation = { prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.xml' } }] }, eagerness: 'eager' }] };
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | hpp blog</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#03030f" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/icons/32.png" />
+    <link rel="apple-touch-icon" href="/icons/180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="hpp blog RSS feed" href="/rss.xml" />
+    <meta property="og:type" content={post ? 'article' : 'website'} />
+    <meta property="og:site_name" content="hpp blog" />
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={url} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@hpp_ricecake" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd })} />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="/">blog.hpprc.dev</a>
+        <ul>
+          {
+            links.map(([name, href, label]) => (
+              <li>
+                <a href={href} aria-label={label} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener' : undefined}>
+                  <Icon name={name} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <p>©2022 <a href="https://twitter.com/hpp_ricecake">hpp / Hayato Tsukagoshi</a> <a href="https://github.com/hppRC">GitHub</a></p>
+      <p>Developed and designed by hpp. Built with <a href="https://astro.build">Astro</a>.</p>
+    </footer>
+    <script is:inline>
+      addEventListener('load', () => navigator.serviceWorker?.register('/sw.js', { updateViaCache: 'none' }));
+    </script>
+  </body>
+</html>

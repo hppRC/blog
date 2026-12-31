@@ -24,9 +24,7 @@ cover: ../assets/review-2020-cover.jpg
 
 講義以外だと、主に React(Gatsby.js), TypeScript で何かしていました。あとブログを作っていました。といっても、開発していたのはいまみなさんが見ているこのブログではなくて、デザインがうるさすぎて気に入らず、既に捨てられた方のブログです。↓
 
-<div class="mb-8">
 <blockquote class="twitter-tweet mb-8" data-dnt="true" align="center"><p lang="ja" dir="ltr">設定間違えた <a href="https://t.co/SQgTSkAMoH">pic.twitter.com/SQgTSkAMoH</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1216450299038064640?ref_src=twsrc%5Etfw">January 12, 2020</a></blockquote>
-</div>
 
 それと、名古屋合同懇親会(NGK2020s)というものに参加させていただいて、Gatsby についての LT をやりました。
 
@@ -43,9 +41,7 @@ cover: ../assets/review-2020-cover.jpg
 
 たくさん V を見ていました。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">本日のキャサリンママ<a href="https://twitter.com/hashtag/%E3%83%95%E3%83%96%E3%82%ADch?src=hash&amp;ref_src=twsrc%5Etfw">#フブキch</a> <a href="https://twitter.com/hashtag/%E7%B5%B5%E3%83%95%E3%83%96%E3%82%AD?src=hash&amp;ref_src=twsrc%5Etfw">#絵フブキ</a> <a href="https://t.co/yoOuQN6988">pic.twitter.com/yoOuQN6988</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1227626277697253377?ref_src=twsrc%5Etfw">February 12, 2020</a></blockquote>
-</div>
 
 それ以外だと、期末テストがありました。無事単位を落とさずに学期を終えることができたので、結構よかったんじゃないかと思います。
 
@@ -55,9 +51,7 @@ cover: ../assets/review-2020-cover.jpg
 
 その他には、N-ISUCON というパフォーマンスチューニングのイベントに運良く(抽選があった)参加できることになったので、同じ大学の人と3人チームで参加してきました。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">対戦よろしくお願いします！ <a href="https://t.co/Xqz6FeVEMl">pic.twitter.com/Xqz6FeVEMl</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1228848914553397248?ref_src=twsrc%5Etfw">February 16, 2020</a></blockquote>
-</div>
 
 成績は 10 チーム中 3位でした、コードを眺めていたらチームメイトがガーッと改善してくれました。僕はお茶をしっぽり飲んでいた記憶があります。
 
@@ -79,13 +73,9 @@ CyberAgent さんの CA Tech Job というインターンに参加させてい�
 
 成長した姿をいつか見せられたらと思います。がんばるぞ！！
 
-<div class="mb-8">
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://developers.cyberagent.co.jp/blog/archives/25747/" data-iframely-url="//cdn.iframe.ly/a5wy9nl?iframe=card-small"></a></div></div>
-</div>
+<a class="link-card" href="https://developers.cyberagent.co.jp/blog/archives/25747/" target="_blank" rel="noopener">DynamoDB Streamsを用いたAkka Streamsによるキャッシュ処理の実装とDynalystでのインターン<small>developers.cyberagent.co.jp</small></a>
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">CAでのインターン、社会情勢も踏まえ本日で終了と相成りました！<br />最後数日出来なかったのは残念だったけど、めちゃくちゃ楽しかったので満足！！！！！！！<br />また参加しにきます、ありがとうございました！！！！！！！！！！ <a href="https://t.co/6GEYlP490o">pic.twitter.com/6GEYlP490o</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1243184983058964480?ref_src=twsrc%5Etfw">March 26, 2020</a></blockquote>
-</div>
 
 というわけで、タイトルの桜はこのインターンの最終日に撮ったものなのでした。業務後のボルダリング帰り。
 
@@ -137,7 +127,7 @@ Google Spraed Sheed に希望研究室を書くという方式だったのです
 うじまるくんの誕生日をお祝いしました、おめ！！
 どの発表も面白かったですが、僕はこんなのを喋りました。
 
-<div class="mb-8" style=" position: relative;left: 0; width: 100%; height: 0; padding-bottom: 56.1972%;"><iframe loading="lazy" src="https://speakerdeck.com/player/7ed08c25391f4b2991fbda94b052319c" style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%;border: 0;" allowfullscreen scrolling="no" allow="encrypted-media"></iframe></div>
+<iframe class="embed" src="https://speakerdeck.com/player/7ed08c25391f4b2991fbda94b052319c" title="Speaker Deck" loading="lazy" allowfullscreen></iframe>
 
 そんな感じです、現在も稼働中のうぢまる([@ujimaru0000](https://twitter.com/ujimaru0000))くんをよろしくお願いいたします。
 名文検索用のクエリは[こちら](https://twitter.com/search?q=from%3A%40ujimaru0000%20min_faves%3A5&src=typed_query)。
@@ -148,9 +138,7 @@ Google Spraed Sheed に希望研究室を書くという方式だったのです
 
 その他には、先行研究を漁ったり、論文を読んだりしていた気がします。あとは、あいも変わらず無限に V を見ていました。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="zh" dir="ltr">先行研究 <a href="https://t.co/e2TFB5VsAR">pic.twitter.com/e2TFB5VsAR</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1275738005051813891?ref_src=twsrc%5Etfw">June 24, 2020</a></blockquote>
-</div>
 
 
 それと CyberAgent 社の backend tuning competition に参加して優勝することができました。技術的なイベントで目立った成績を残したことがなかったので、とっても嬉しかったです。
@@ -177,7 +165,7 @@ Google Spraed Sheed に希望研究室を書くという方式だったのです
 
 にじさんじ甲子園をずっと見ていました。院試勉強は？
 
-<div class="mb-8" style=" position: relative;left: 0; width: 100%; height: 0; padding-bottom: 56.25%;"><iframe loading="lazy" src="https://www.youtube.com/embed/i55GH7l4Y0I?rel=0" style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%;border: 0;" allowfullscreen scrolling="no" allow="encrypted-media; accelerometer; clipboard-write; gyroscope; picture-in-picture"></iframe></div>
+<iframe class="embed" src="https://www.youtube.com/embed/i55GH7l4Y0I?rel=0" title="YouTube" loading="lazy" allowfullscreen></iframe>
 
 うちの院は内部生の推薦とか院試免除とか、ストレートに上がる人に対する有利な制度とかが無いので、外部の人と普通に真剣勝負をしなければいけません。大変ですね。
 
@@ -213,13 +201,12 @@ Google Spraed Sheed に希望研究室を書くという方式だったのです
 
 あと京都の学生コミュニティであるところの CAMPHOR- さんで、[インターン報告大会](https://camphor.connpass.com/event/189734/?utm_campaign=event_participate_to_follower&utm_source=notifications&utm_medium=twitter)というイベントがあったので、Twitter で仲良くしている人たちとのエンカ目的で出会い厨をしに京都にお邪魔しました。人間、いろんな場所でいろんなことをやっているので、面白いですね。
 
-<div class="mb-8">
-<blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">京都訪問のシメわよ <a href="https://t.co/ySp7H2zPuY">pic.twitter.com/ySp7H2zPuY</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1315252276756242432?ref_src=twsrc%5Etfw">October 11, 2020</a></blockquote></div>
+<blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">京都訪問のシメわよ <a href="https://t.co/ySp7H2zPuY">pic.twitter.com/ySp7H2zPuY</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1315252276756242432?ref_src=twsrc%5Etfw">October 11, 2020</a></blockquote>
 
 
 それと、研究用の Python ライブラリを書いたりもしていました(自前のスクリプトを雑に移植しただけ)。
 
-<div class="mb-8 iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://github.com/hppRC/deadbeats" data-iframely-url="//cdn.iframe.ly/uFjElpy"></a></div></div>
+<a class="link-card" href="https://github.com/hppRC/deadbeats" target="_blank" rel="noopener">hppRC/deadbeats: ☠️ Easy to use slack messaging library ☠️<small>github.com</small></a>
 
 適当にやってもいい感じに実験を slack に流してくれるので便利。多分。名前は Calliope Mori リスペクトです、もちろん。
 
@@ -239,19 +226,18 @@ Google Spraed Sheed に希望研究室を書くという方式だったのです
 
 強いて言えば、論文についての記事を書いていたり(自由に働けるのでとってもおすすめバイトです)、
 
-<div class="mb-8">
-<blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">自然言語処理においてBERTは素晴らしい性能を発揮してきましたが、文はどう埋め込むのが正解なのでしょうか。今回ご紹介するSBERT-WKはBERTの性質を生かしてよりよい文ベクトルを作ろうとする試みです。是非ご覧ください！ <a href="https://t.co/AWQuDF9ucO">https://t.co/AWQuDF9ucO</a></p>&mdash; AI技術最新情報メディア | AI-SCHOLAR (@ai_scholar) <a href="https://twitter.com/ai_scholar/status/1329620855286992896?ref_src=twsrc%5Etfw">November 20, 2020</a></blockquote></div>
+<blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">自然言語処理においてBERTは素晴らしい性能を発揮してきましたが、文はどう埋め込むのが正解なのでしょうか。今回ご紹介するSBERT-WKはBERTの性質を生かしてよりよい文ベクトルを作ろうとする試みです。是非ご覧ください！ <a href="https://t.co/AWQuDF9ucO">https://t.co/AWQuDF9ucO</a></p>&mdash; AI技術最新情報メディア | AI-SCHOLAR (@ai_scholar) <a href="https://twitter.com/ai_scholar/status/1329620855286992896?ref_src=twsrc%5Etfw">November 20, 2020</a></blockquote>
 
 
 あとは[ぷらすくんの生誕LT会](https://connpass.com/event/193445/?utm_campaign=event_participate_to_follower&utm_source=notifications&utm_medium=twitter)をやっていました。誕生日恒例企画、大変いい感じ。
 
 僕は[特設サイト](https://nama-tamago.github.io/p1ass-lt-site/)の開発を担当しました(iframe タグで雑に埋め込めるのめっちゃいいですね)。
 
-<div class="mb-8" style=" position: relative;left: 0; width: 100%; height: 0; padding-bottom: 56.1972%;"><iframe loading="lazy" src="https://nama-tamago.github.io/p1ass-lt-site/" style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%;border: 0;" allowfullscreen scrolling="no" allow="encrypted-media"></iframe></div>
+<iframe class="embed" src="https://nama-tamago.github.io/p1ass-lt-site/" title="p1ass LT" loading="lazy" allowfullscreen></iframe>
 
 それと、LT会当日はこんなことを発表しました。react-three-fiber という React.js で WebGL と Three.js をいい感じにするライブラリの紹介がメインです🤔
 
-<div class="mb-8" style=" position: relative;left: 0; width: 100%; height: 0; padding-bottom: 56.1972%;"><iframe loading="lazy" src="https://speakerdeck.com/player/09e708e56f6340bfa54224b198d6a98e" style=" position: absolute; top: 0; left: 0; width: 100%; height: 100%;border: 0;" allowfullscreen scrolling="no" allow="encrypted-media"></iframe></div>
+<iframe class="embed" src="https://speakerdeck.com/player/09e708e56f6340bfa54224b198d6a98e" title="Speaker Deck" loading="lazy" allowfullscreen></iframe>
 
 
 
@@ -261,16 +247,12 @@ WebGL を触ること自体が久しぶりだったのでいろいろ迷っち�
 
 それとこの月はディスプレイを買いました、デュアルディスプレイ最高！という気持ちです。早速もう 1,2枚欲しくなっています。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="en" dir="ltr">my ney gear… <a href="https://t.co/t5ruSSKpZO">pic.twitter.com/t5ruSSKpZO</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1326835477949788161?ref_src=twsrc%5Etfw">November 12, 2020</a></blockquote>
-</div>
 
 
 ディスプレイに関する意見を募ったら、実感を伴う言葉をたくさんいただいたので、参考までに貼っておきます。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">ディスプレイを買いたい、オススメがある方いれば教えてください<br/><br/>現状:<br/>- 主機: MacBook Pro 16 インチ<br/>- サブディスプレイなし<br/>- 机ちょっと狭い</p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1313411765485490176?ref_src=twsrc%5Etfw">October 6, 2020</a></blockquote>
-</div>
 
 
 
@@ -282,17 +264,13 @@ WebGL を触ること自体が久しぶりだったのでいろいろ迷っち�
 
 というわけで、12月は言語処理学会に向けていろいろ実験を回していて、深層学習モデル特有の何かに悩まされたりしながら考察を進めていました。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">なんだァ？てめェ...... <a href="https://t.co/oHp14dkzEx">pic.twitter.com/oHp14dkzEx</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1342096267116048384?ref_src=twsrc%5Etfw">December 24, 2020</a></blockquote>
-</div>
 
 そういえば10月から申し込んでいた(そしてコーディングテストでやらかした)、某インターンの合格通知が来ました。非常に興味のある部署だったのでとっても嬉しかったです。成果が残せないんじゃないかと思って怖くなっちゃうんですが、そこは頑張りどころというやつなのでしょう。頑張ります(ところで卒論と日程が若干かぶっていて死にそうな気がします)。
 
 あと 10月に受けて、落ちたと思って忘却していた DBスペシャリスト試験に合格しました。IPA の資格は AP と合わせて二つ目です。ギリギリで合格してしまったので複雑な気持ち。スペシャリストというか、たぶんアマチュアくらいです。
 
-<div class="mb-8">
 <blockquote class="twitter-tweet" data-dnt="true" align="center"><p lang="ja" dir="ltr">筆記がマジでギリギリだけどDBスペシャリスト合格した🤔 <a href="https://t.co/heV8gNfYjE">pic.twitter.com/heV8gNfYjE</a></p>&mdash; hpp (@hpp_ricecake) <a href="https://twitter.com/hpp_ricecake/status/1342312023242067968?ref_src=twsrc%5Etfw">December 25, 2020</a></blockquote>
-</div>
 
 ~~勉強はしっかりしろとあれほど。~~
 
@@ -334,8 +312,7 @@ WebGL を触ること自体が久しぶりだったのでいろいろ迷っち�
 
 あ、絵も描きたいです。以前流れてきたこの記事に感銘を受けて、絵を描きたい気持ちが急上昇中です。
 
-<div class="mb-8">
-<div class="iframely-embed"><div class="iframely-responsive" style="height: 140px; padding-bottom: 0;"><a href="https://note.com/enzen3852/n/na1fecd0ac10b" data-iframely-url="//cdn.iframe.ly/6Py2DJk?iframe=card-small"></a></div></div></div>
+<a class="link-card" href="https://note.com/enzen3852/n/na1fecd0ac10b" target="_blank" rel="noopener">【練習内容公開】イラストを100日練習しました｜燕禅<small>note.com</small></a>
 
 
 M1 の年は学位論文が遠いこともあって若干プレッシャーが薄めだと思うので、研究をガリガリしながら、息抜きに絵を描いたりコードを書いたりできればいいんじゃなかなと思います。流行病にも気をつけましょう。
