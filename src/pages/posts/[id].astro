@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import Layout from '../../components/Layout.astro';
 import Side from '../../components/Side.astro';
 import Tags from '../../components/Tags.astro';
+import { imageSizes } from '../../markdown';
 import { excerpt, formatDate, posts } from '../../posts';
 
 export const getStaticPaths = () =>
@@ -20,7 +21,7 @@ const { Content, headings } = await render(post);
       <h1>{title}</h1>
       <Tags tags={tags} />
       <time>{formatDate(date)}</time>
-      <Picture class="cover" src={cover} alt="" formats={['avif', 'webp']} width={760} sizes="(min-width: 1024px) 58vw, 100vw" priority />
+      <Picture class="cover" src={cover} alt="" formats={['avif', 'webp']} width={760} sizes={imageSizes} priority />
       <div class="body"><Content /></div>
       <a class="source" href={`https://github.com/hppRC/blog/blob/main/contents/posts/${post.id}.md`} target="_blank" rel="noopener">
         <Icon name="github" size={24} /> View source on GitHub

@@ -30,29 +30,27 @@ export const literalTildes = defineMdastPlugin({
   },
 });
 
+/** Rendered width of the article column, so that browsers do not fetch oversized images. */
+export const imageSizes = '(min-width: 1280px) 700px, (min-width: 1024px) 64vw, 100vw';
+
 /** Paragraphs holding only images become captioned figures. */
 export const figures = defineHastPlugin({
   name: 'figures',
   element: {
     filter: ['p'],
     visit(node, ctx) {
-      const images = node.children.filter((c) => c.type === 'element' && c.tagName === 'img');
-      const rest = node.children.filter((c) => !images.includes(c));
-      if (!images.length || !rest.every((c) => c.type === 'text' && !c.value.trim())) return;
+      const images = node.children.filter((c) => c.type === 'element').filter((c) => c.tagName === 'img');
+      const text = ctx.textContent(node).trim();
+      if (!images.length || text || node.children.some((c) => c.type === 'element' && c.tagName !== 'img')) return;
       ctx.replaceNode(
         node,
         images.map((img) => ({
-          type: 'element' as const,
+          type: 'element',
           tagName: 'figure',
           properties: {},
           children: [
-            img,
-            {
-              type: 'element' as const,
-              tagName: 'figcaption',
-              properties: {},
-              children: [{ type: 'text' as const, value: String((img as { properties: { alt?: string } }).properties.alt) }],
-            },
+            { ...img, properties: { ...img.properties, sizes: imageSizes } },
+            { type: 'element', tagName: 'figcaption', properties: {}, children: [{ type: 'text', value: String(img.properties.alt) }] },
           ],
         })),
       );
