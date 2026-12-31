@@ -1,7 +1,8 @@
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   color: #20202f;
-  font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  /* Naming a Japanese font per OS avoids the browser's slow per-glyph fallback search. */
+  font: 16px/1.5 'Helvetica Neue', 'Segoe UI', Roboto, Arial, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   scrollbar-gutter: stable;
@@ -72,7 +73,7 @@ footer { border-top: 1px solid #e5e7eb; padding: 32px 8px; font-size: 0.75rem; t
 
 /* X renders a post at a fixed height per width, so only the measured widths (src/data/tweet-heights.json) are used. */
 .body { container-type: inline-size; }
-.tweet { position: relative; width: 288px; max-width: 100%; height: var(--h0); margin: 0 auto 32px; }
+.tweet { content-visibility: auto; position: relative; width: 288px; max-width: 100%; height: var(--h0); margin: 0 auto 32px; }
 .tweet blockquote { max-height: 100%; padding: 16px; border: 1px solid #cfd9de; border-radius: 12px; overflow: hidden; }
 .tweet p { margin-bottom: 8px; line-height: 1.5; }
 .tweet iframe { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
