@@ -1,0 +1,6 @@
+---
+import { tagSlug } from '../posts';
+const { tags } = Astro.props as { tags: string[] };
+---
+
+<ul class="tags">{tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}`}>{tag}</a></li>)}</ul>

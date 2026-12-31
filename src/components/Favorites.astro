@@ -1,0 +1,84 @@
+---
+const videos = [
+  'Ek840SVER7c', // チューリングラブ / 葛葉, 本間ひまわり
+  'oPAcjv__fbc', // KING / 葛葉
+  'QzdsaXemBWM', // RE:I AM / 戌亥とこ
+  'Z-UJbyLqioM', // 群青 / 葉加瀬冬雪
+  'zPMWAj54Seg', // Virtual to Live
+  'Y98vM_pWsJE', // Mela! / 東堂コハク
+  'S9sd_HvFB9k', // 快晴 / フレン
+  'h-LOlueKCtk', // Live Again / Calliope Mori
+  '9PYi1080Q7k', // 失楽ペトリ / 猫又おかゆ
+  '1Phzcf1T-U8', // ジョジョ その血の記憶〜end of THE WORLD / 緑仙, チャイカ, 社築
+  'fGvYwVW38mc', // WITHIN / 加賀美ハヤト
+  'HEf7p_7MjkM', // 命にふさわしい / amazarashi
+  'M16xWzDjPmY', // DOGMA / シスタークレア
+  'XyL6bhHsNhQ', // グレゴリオ / アルス
+  'ccz4yLqlzPA', // サマータイムレコード / AXF
+  'z3tukOqkjyc', // 疑心暗鬼 / 葛葉
+  'ZpE3oRKpJQE', // アスノヨゾラ哨戒班 / ド葛本社
+  '2l_6oIGTrbg', // スパークル / 大神ミオ
+  'Ue6VQTcKPQo', // 第六感 / Reol
+  'F6KgJox-NmM', // LAZY / DUSTCELL
+  '5Ec6eEOEuOM', // 終点 / DUSTCELL
+  'broWJzNAdQM', // あゝオオサカ dreamin' night / 歌衣メイカ, バーチャルゴリラ, 七瀬タク
+  'vO2cPVf1hMQ', // ファッションモンスター / でびでび・でびる, 竜胆尊
+  'XwZZeMNanKw', // 地獄屋八丁荒らし / 戌亥とこ
+  'tLsJQ5srVQA', // LOST IN PARADISE / ALI, AKLO
+  'rZ6JSwVQ1tM', // インドア系ならトラックメイカー / ござやよ
+  '6ydgEipkUEU', // DEAD BEATS / Calliope Mori
+  'B383PElQMHo', // 融解sink / Vaundy
+  'YO1V9fn7zYo', // Yona Yona Journey / TAKU INOUE, Calliope Mori
+  'BXB26PzV31k', // end of a life / Calliope Mori
+  'mE8hH62VyHs', // エイプリル / 菅原圭
+  'UFmtieXGesU', // ライムライト / 菅原圭
+  'LYFciXBcXIQ', // 3時12分 / TAKU INOUE, 星街すいせい
+  'XNURRmk8YrQ', // ソラニン / ASIAN KUNG-FU GENERATION
+  '_F2uHVrktYE', // Daydreamer / Nornis
+  'FT0GKCuSaW0',
+  'B50A9Nf5FCE',
+  'Jh_0EW6G3gQ',
+  'XEEXE8Ei5SA',
+  '6h6AQbdTkaE',
+  'rf4oFase7O4',
+  'VVaNq9uSJgY',
+  'sDhU6nWWja8',
+  'sZ2zCzRcQHg',
+];
+---
+
+<section class="favorites">
+  <p>Favorites</p>
+  <div data-videos={videos.join()}><button type="button" aria-label="Close" hidden>×</button></div>
+</section>
+
+<script is:inline>
+  {
+    const box = document.querySelector('[data-videos]');
+    const close = box.querySelector('button');
+    const ids = box.dataset.videos.split(',');
+    const frame = document.createElement('iframe');
+    frame.title = 'Favorite music video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.loading = 'lazy';
+    const play = () => {
+      const [id] = ids.splice(Math.floor(Math.random() * (ids.length - 1)), 1);
+      ids.push(id);
+      frame.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=1`;
+    };
+    const start = () =>
+      setTimeout(() => {
+        play();
+        box.prepend(frame);
+        close.hidden = false;
+        const timer = setInterval(play, 120000);
+        close.onclick = () => {
+          clearInterval(timer);
+          box.parentElement.style.visibility = 'hidden';
+          frame.remove();
+        };
+      }, 15000);
+    document.prerendering ? document.addEventListener('prerenderingchange', start, { once: true }) : start();
+  }
+</script>

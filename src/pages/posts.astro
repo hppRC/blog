@@ -1,0 +1,13 @@
+---
+import Layout from '../components/Layout.astro';
+import PostList from '../components/PostList.astro';
+import Side from '../components/Side.astro';
+import { posts } from '../posts';
+---
+
+<Layout title="Posts">
+  <div class="page">
+    <div><h1>Posts</h1><PostList posts={posts} /></div>
+    <Side title="Posts" />
+  </div>
+</Layout>

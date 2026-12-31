@@ -1,0 +1,63 @@
+import { defineHastPlugin, defineMdastPlugin } from 'satteri';
+import heights from './data/tweet-heights.json' with { type: 'json' };
+
+const tweetPattern = /<blockquote class="twitter-tweet[^>]*>([\s\S]*?)<\/blockquote>(\s*<script[^>]*><\/script>)?/g;
+
+/** Turn X's embed code into a text card, overlaid by a lazy iframe when its height is known in advance. */
+export const tweets = defineMdastPlugin({
+  name: 'tweets',
+  html(node) {
+    if (!node.value.includes('twitter-tweet')) return;
+    const value = node.value.replace(tweetPattern, (_, body: string) => {
+      const id = [...body.matchAll(/status\/(\d+)/g)].at(-1)![1];
+      const h = (heights as Record<string, number[]>)[id];
+      const iframe = `<iframe src="https://platform.twitter.com/embed/Tweet.html?dnt=true&amp;lang=ja&amp;id=${id}" title="X post" loading="lazy"></iframe>`;
+      const style = h?.map((px, i) => `--h${i}:${px}px`).join(';');
+      return `<div class="tweet"${h ? ` style="${style}"` : ''}><blockquote>${body}</blockquote>${h ? iframe : ''}</div>`;
+    });
+    return { type: 'html', value };
+  },
+});
+
+/** Paragraphs holding only images become captioned figures. */
+export const figures = defineHastPlugin({
+  name: 'figures',
+  element: {
+    filter: ['p'],
+    visit(node, ctx) {
+      const images = node.children.filter((c) => c.type === 'element' && c.tagName === 'img');
+      const rest = node.children.filter((c) => !images.includes(c));
+      if (!images.length || !rest.every((c) => c.type === 'text' && !c.value.trim())) return;
+      ctx.replaceNode(
+        node,
+        images.map((img) => ({
+          type: 'element' as const,
+          tagName: 'figure',
+          properties: {},
+          children: [
+            img,
+            {
+              type: 'element' as const,
+              tagName: 'figcaption',
+              properties: {},
+              children: [{ type: 'text' as const, value: String((img as { properties: { alt?: string } }).properties.alt) }],
+            },
+          ],
+        })),
+      );
+    },
+  },
+});
+
+export const externalLinks = defineHastPlugin({
+  name: 'external-links',
+  element: {
+    filter: ['a'],
+    visit(node, ctx) {
+      const { href } = node.properties;
+      if (typeof href !== 'string' || !/^https?:/.test(href) || href.startsWith('https://blog.hpprc.dev')) return;
+      ctx.setProperty(node, 'target', '_blank');
+      ctx.setProperty(node, 'rel', 'noopener');
+    },
+  },
+});

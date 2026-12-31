@@ -1,0 +1,56 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { posts } from '../posts';
+import Favorites from './Favorites.astro';
+import Icon from './Icon.astro';
+
+const { title, headings } = Astro.props as { title: string; headings?: MarkdownHeading[] };
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const url = encodeURIComponent(new URL(path, Astro.site).href);
+const text = encodeURIComponent(title);
+const shares = [
+  ['facebook', '#3b5998', `https://www.facebook.com/sharer/sharer.php?u=${url}`],
+  ['linkedin', '#007fb1', `https://www.linkedin.com/sharing/share-offsite/?url=${url}`],
+  ['hatena', '#008de1', `https://b.hatena.ne.jp/add?mode=confirm&url=${url}&title=${text}`],
+  ['twitter', '#00aced', `https://twitter.com/intent/tweet?url=${url}&text=${text}%0A&via=hpp_ricecake`],
+] as const;
+---
+
+<aside>
+  <div class="side">
+    {
+      headings && (
+        <nav class="toc">
+          <p>Table of Contents</p>
+          {headings.map((h) => (
+            <a href={`#${h.slug}`} style={`padding-left:${(h.depth - 1) * 1.2 + 0.5}rem`}>{h.text}</a>
+          ))}
+        </nav>
+      )
+    }
+    <section class="new-posts">
+      <p>New posts</p>
+      <ul>
+        {
+          posts
+            .slice(0, 6)
+            .filter((p) => path !== `/posts/${p.id}`)
+            .map((p) => <li><a href={`/posts/${p.id}`}>{p.data.title}</a></li>)
+        }
+      </ul>
+    </section>
+    <section>
+      <p>Share</p>
+      <div class="share">
+        {
+          shares.map(([name, color, href]) => (
+            <a href={href} style={`background:${color}`} target="_blank" rel="noopener" aria-label={`Share on ${name}`}>
+              {name === 'hatena' ? 'B!' : <Icon name={name} size={16} />}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+    <Favorites />
+  </div>
+</aside>

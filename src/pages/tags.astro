@@ -1,0 +1,15 @@
+---
+import Layout from '../components/Layout.astro';
+import Side from '../components/Side.astro';
+import { tags } from '../posts';
+---
+
+<Layout title="Tags">
+  <div class="page">
+    <div>
+      <h1>Tags</h1>
+      <ul class="links">{tags.map((tag) => <li><a href={`/tags/${tag}`}>{tag}</a></li>)}</ul>
+    </div>
+    <Side title="Tags" />
+  </div>
+</Layout>

@@ -1,0 +1,16 @@
+---
+import Layout from '../../components/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import Side from '../../components/Side.astro';
+import { posts, tags, tagSlug } from '../../posts';
+
+export const getStaticPaths = () => tags.map((tag) => ({ params: { tag } }));
+const { tag } = Astro.params;
+---
+
+<Layout title={tag}>
+  <div class="page">
+    <div><h1># {tag}</h1><PostList posts={posts.filter((p) => p.data.tags.map(tagSlug).includes(tag))} /></div>
+    <Side title={tag} />
+  </div>
+</Layout>
